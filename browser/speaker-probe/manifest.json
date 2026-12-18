@@ -1,0 +1,99 @@
+{
+  "manifest_version": 3,
+  "name": "Chitragupta",
+  "version": "0.4.0",
+  "description": "Offers to record your Meet, Teams and Zoom calls with Chitragupta (pick the project right there), and notes who is speaking so transcripts get names. Everything stays on this Mac.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "nativeMessaging",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://teams.cloud.microsoft/*",
+        "https://*.zoom.us/*"
+      ],
+      "js": [
+        "rtc.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://teams.cloud.microsoft/*",
+        "https://*.zoom.us/*"
+      ],
+      "js": [
+        "settings.js",
+        "probe.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://teams.cloud.microsoft/*",
+        "https://*.zoom.us/*"
+      ],
+      "js": [
+        "settings.js",
+        "prompt.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Chitragupta",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "https://teams.microsoft.com/*",
+    "https://teams.live.com/*",
+    "https://teams.cloud.microsoft/*",
+    "https://*.zoom.us/*"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon-48.png"
+      ],
+      "matches": [
+        "https://meet.google.com/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://teams.cloud.microsoft/*",
+        "https://*.zoom.us/*"
+      ]
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAk68F8znRh9PC+tnb/5a11eaTIpUXKoAaC3B0Wm0LKQZt9gBoJ8uzBTFU+hmTR8ZodQUb1AwMYl7ORY7Ke65pb4slBtTMd1gFHHTNEIc+wiIFEmz3g2nXondkH96vayYGIXaEEC5qK7A/ExFxjNz9hAfHZ0oMcu+IjN4Poiu/PRGHyNvVpuzj4A6kLorVs7yw+DmFb8NYzSVUNYd/1BtS/KYZ6pnITE7+JDEjqI3gUjy8JuQ0H+d3hmitWM6l6xlai4Ss4m+tTyaKwWXUNOKDevTFRzJcq7YjNRvaDjHeqmxnkYBA0JfYi2162MKJo9Wye9w04DoPue8AJBb059zdtwIDAQAB"
+}

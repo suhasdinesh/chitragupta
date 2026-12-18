@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 320px; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      color: #e9ebf5; -webkit-font-smoothing: antialiased;
+      background: radial-gradient(120% 80% at 100% 0%, rgba(139,123,255,.22), transparent 55%),
+                  radial-gradient(90% 60% at 0% 100%, rgba(244,197,107,.14), transparent 60%), #0c0d16; }
+    .pad { padding: 16px; }
+    header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    header .logo { width: 22px; height: 22px; filter: drop-shadow(0 0 6px rgba(244,197,107,.35)); }
+    .brand { font: 700 10.5px/1 "SF Mono", ui-monospace, Menlo, monospace; letter-spacing: .26em; }
+    .ver { margin-left: auto; font: 600 9.5px/1 "SF Mono", ui-monospace, monospace; color: rgba(233,235,245,.4); letter-spacing: .1em; }
+    .row { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.04);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.07) inset; margin-bottom: 8px; cursor: pointer; }
+    .row:hover { background: rgba(255,255,255,.06); }
+    .row b { display: block; font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+    .row span { color: rgba(233,235,245,.55); font-size: 11.5px; }
+    .switch { position: relative; flex: none; width: 36px; height: 21px; margin-top: 1px; }
+    .switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .track { position: absolute; inset: 0; border-radius: 999px; background: rgba(255,255,255,.14); transition: background .2s; }
+    .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,.4); transition: transform .22s cubic-bezier(.2,.9,.25,1.2); }
+    .switch input:checked + .track { background: linear-gradient(135deg, #f4c56b, #8b7bff); box-shadow: 0 0 14px -2px rgba(244,197,107,.6); }
+    .switch input:checked + .track::after { transform: translateX(15px); }
+    .switch input:focus-visible + .track { outline: 2px solid #8b7bff; outline-offset: 2px; }
+    .status { display: flex; align-items: center; gap: 8px; margin: 12px 2px 0; font-size: 11.5px; color: rgba(233,235,245,.55); }
+    .status i { width: 7px; height: 7px; border-radius: 50%; background: #777; }
+    .status.ok i { background: #50dca0; box-shadow: 0 0 8px #50dca0; }
+    .status.rec i { background: #ff4d5e; box-shadow: 0 0 8px #ff4d5e; }
+    .record { display: flex; width: 100%; align-items: center; justify-content: center; gap: 9px; height: 40px; margin: 4px 0 2px;
+      border-radius: 12px; font-weight: 650; font-size: 13.5px; color: #fff;
+      background: linear-gradient(180deg, rgba(255,86,86,.95), rgba(214,38,60,.95));
+      box-shadow: 0 10px 26px -10px rgba(255,60,80,.8), 0 0 0 1px rgba(255,255,255,.18) inset; }
+    .record[hidden] { display: none; }
+    .record:hover { filter: brightness(1.08); }
+    .record .core { width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+    .recording { padding: 12px; border-radius: 14px; margin-bottom: 8px; background: rgba(255,77,94,.08);
+      box-shadow: 0 0 0 1px rgba(255,90,90,.3) inset; }
+    .recording[hidden] { display: none; }
+    .rec-line { display: flex; align-items: center; gap: 8px; font-size: 12.5px; margin-bottom: 10px; }
+    .rec-line i { width: 8px; height: 8px; border-radius: 50%; background: #ff4d5e; box-shadow: 0 0 8px #ff4d5e; flex: none; }
+    .rec-line span:first-of-type { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rec-line .clock { font: 600 12px/1 "SF Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .rec-actions { display: flex; gap: 6px; }
+    .stop-btn { flex: 1; height: 32px; font-weight: 650; color: #fff;
+      background: linear-gradient(180deg, rgba(255,86,86,.95), rgba(214,38,60,.95)) !important; }
+    details { margin-top: 12px; border-top: 1px solid rgba(255,255,255,.08); padding-top: 10px; }
+    summary { cursor: pointer; font: 600 9.5px/1 "SF Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase;
+      color: rgba(233,235,245,.45); }
+    ul { margin: 10px 0; padding-left: 16px; color: rgba(233,235,245,.7); font-size: 12px; }
+    button { font: inherit; font-size: 12px; color: #e9ebf5; background: rgba(255,255,255,.07); border: 0; border-radius: 9px;
+      padding: 6px 10px; cursor: pointer; margin-right: 6px; box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset; }
+    button:hover { background: rgba(255,255,255,.12); }
+    .muted { color: rgba(233,235,245,.45); font-size: 11px; margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="pad">
+    <header>
+      <img src="icons/icon-48.png" alt="" class="logo">
+      <span class="brand">CHITRAGUPTA</span>
+      <span class="ver" id="ver"></span>
+    </header>
+
+    <div class="recording" id="recordingBox" hidden>
+      <div class="rec-line"><i></i><span id="recordingText">Recording</span><span class="clock" id="recordingClock"></span></div>
+      <div class="rec-actions">
+        <button class="stop-btn" id="stopRecording">■ Stop recording</button>
+        <button id="showPill" hidden>Show on page</button>
+      </div>
+    </div>
+    <button class="record" id="recordHere" hidden>
+      <span class="core"></span><span id="recordLabel">Record this meeting…</span>
+    </button>
+    <label class="row">
+      <span class="switch"><input type="checkbox" id="card"><span class="track"></span></span>
+      <div><b>Offer to record meetings</b><span>When you join a Meet, Teams or Zoom call, a card asks whether to record it and into which project.</span></div>
+    </label>
+    <label class="row">
+      <span class="switch"><input type="checkbox" id="pill"><span class="track"></span></span>
+      <div><b>Show recording on the meeting page</b><span>A small REC pill with Stop while recording, and a nudge to stop when the call ends.</span></div>
+    </label>
+    <label class="row">
+      <span class="switch"><input type="checkbox" id="probe"><span class="track"></span></span>
+      <div><b>Note who's speaking</b><span>Reads the meeting page's speaking indicators so transcripts get names. Stays on this Mac.</span></div>
+    </label>
+
+
+    <div class="status" id="status"><i></i><span>Checking Chitragupta…</span></div>
+
+    <details id="logsBox">
+      <summary>Logs kept in the browser</summary>
+      <ul id="logs"></ul>
+      <button id="save">Save all</button><button id="clear">Clear</button>
+      <p class="muted">Only used when the Chitragupta app couldn't be reached.</p>
+    </details>
+  </div>
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

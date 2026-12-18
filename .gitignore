@@ -1,0 +1,33 @@
+# Secrets: never commit
+.env
+*.env
+*.pem
+**/google-oauth-client.json
+**/config.toml.bak
+
+# Environments, caches, build output
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+**/.build/
+**/build/
+dist/
+node_modules/
+.DS_Store
+
+# Models, audio and recordings
+experiments/stt/models/
+experiments/stt/out/
+*.flac
+*.wav
+*.caf
+*.mp3
+*.mp4
+*.safetensors
+*.gguf
+
+# Brand and marketing media (separate rights; not part of the code)
+brand-assets/
+marketing/

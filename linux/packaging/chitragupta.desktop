@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Chitragupta
+Comment=Meeting records: transcripts, decisions and commitments
+Exec=@BIN@/chitragupta-linux
+Icon=chitragupta
+Categories=Office;AudioVideo;
+StartupNotify=true
+StartupWMClass=app.chitragupta.Chitragupta

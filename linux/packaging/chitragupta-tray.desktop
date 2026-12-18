@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Chitragupta (tray)
+Comment=Start and stop recordings from the top bar
+Exec=@BIN@/chitragupta-tray
+Icon=chitragupta
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
